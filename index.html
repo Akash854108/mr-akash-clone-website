@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Akash Kumar – Digital Clone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --bg-card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #0ea5e9;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.7);
+      --radius-xl: 1.5rem;
+      --nav-height: 68px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f4f6;
+      --bg-soft: #e5e7eb;
+      --bg-card: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-strong: #1d4ed8;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-subtle: #d1d5db;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.6),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      margin: -20px -16px 20px;
+      padding: 0 16px;
+    }
+
+    .navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 120deg,
+        #38bdf8,
+        #a855f7,
+        #f97316,
+        #22c55e,
+        #38bdf8
+      );
+      padding: 2px;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.7);
+    }
+
+    .brand-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #f9fafb 0, #111827 42%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.18s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      font-size: 0.86rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.18s ease-out;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 16px 35px rgba(8, 47, 73, 0.75);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(8, 47, 73, 0.9);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+
+    .theme-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.18s ease-out;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.7);
+    }
+
+    /* GRID LAYOUT */
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .navbar-inner {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-cta {
+        justify-content: flex-start;
+      }
+    }
+
+    /* LEFT: CLONE INTRO / ABOUT */
+
+    .card {
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 50%, #020617 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(168, 85, 247, 0.2), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.45rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    h1 span.highlight {
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .meta-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: rgba(22, 163, 74, 0.16);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+
+    .primary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .primary-actions .btn-primary {
+      padding-inline: 15px;
+      padding-block: 9px;
+      font-size: 0.9rem;
+    }
+
+    .primary-actions .btn-ghost {
+      padding-inline: 13px;
+      padding-block: 8px;
+      font-size: 0.86rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin: 3px 0 6px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.88);
+      color: var(--text-muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .mini-card {
+      padding: 7px 9px;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.92);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 0.76rem;
+      margin-bottom: 3px;
+      color: var(--text-main);
+    }
+
+    .mini-card-number {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+    }
+
+    /* RIGHT: AVATAR + LIVE STATS */
+
+    .avatar-card {
+      background: radial-gradient(circle at top right, #0f172a 0, #020617 55%);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 15px 14px 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .avatar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .avatar-wrapper {
+      margin-top: 4px;
+      border-radius: 1.3rem;
+      padding: 12px 10px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.15), transparent 55%),
+        radial-gradient(circle at bottom, rgba(168, 85, 247, 0.17), transparent 55%);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-figure {
+      position: relative;
+      height: 210px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .avatar-blob {
+      position: absolute;
+      inset: auto 0 22px;
+      margin-inline: auto;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle at 30% 10%, #f9fafb 0, #111827 30%, #020617 70%);
+      border-radius: 45% 55% 50% 50%;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      overflow: hidden;
+    }
+
+    .avatar-face {
+      position: absolute;
+      inset: 18px 20px auto;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at 30% 5%, #fef9c3 0, #fbbf24 35%, #ea580c 70%);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0b1120;
+      letter-spacing: 0.08em;
+      font-size: 1.1rem;
+    }
+
+    .avatar-body {
+      position: absolute;
+      inset: auto 18px 0;
+      height: 78px;
+      border-radius: 26px 26px 34px 34px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border: 1px solid rgba(129, 140, 248, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #e5e7eb;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .avatar-body span {
+      background: rgba(15, 23, 42, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.5);
+    }
+
+    .glow-orbit {
+      position: absolute;
+      inset: 16px 8px auto;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      opacity: 0.8;
+    }
+
+    .glow-pill {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      color: #dbeafe;
+    }
+
+    .live-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 880px) {
+      .live-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .live-card {
+      padding: 8px 9px;
+      border-radius: 0.95rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .live-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .live-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent-strong);
+    }
+
+    .separated {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* LOWER SECTIONS: CLONE BRAIN & CHAT */
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top, #020617 0, #020617 55%);
+      padding: 13px 13px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .faq-item {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: all 0.16s ease-out;
+    }
+
+    .faq-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+    }
+
+    .faq-q {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .faq-a {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .faq-item.active .faq-a {
+      display: block;
+    }
+
+    .faq-item.active .faq-q span.icon {
+      transform: rotate(90deg);
+    }
+
+    .faq-q span.icon {
+      font-size: 0.7rem;
+      color: var(--accent);
+      transition: transform 0.18s ease-out;
+    }
+
+    .chat-window {
+      border-radius: 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at top, #020617 0, #020617 65%);
+      padding: 9px 9px 8px;
+      font-size: 0.78rem;
+      height: 206px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.6);
+    }
+
+    .dot.primary {
+      background: #38bdf8;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 3px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 6px 9px;
+      border-radius: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .msg.user {
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+      background: rgba(37, 99, 235, 0.9);
+      color: #e5e7eb;
+    }
+
+    .msg.bot {
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .chat-input {
+      margin-top: 5px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .chat-input input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .chat-input button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #0b1120;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      filter: brightness(1.05);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.3);
+      padding-top: 10px;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-avatar">
+          <div class="brand-avatar-inner">
+            <!-- Put your initials here -->
+            <span>AK</span>
+          </div>
+        </div>
+        <div class="brand-text">
+          <!-- Your name -->
+          <div class="brand-name">Akash Kumar</div>
+          <div class="brand-tag">Digital Clone · v1.0</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#clone-brain">Clone Brain</a>
+      </div>
+
+      <div class="nav-cta">
+        <button class="btn btn-ghost" onclick="scrollToSection('contact')">
+          Contact Me
+        </button>
+
+        <button
+          class="btn btn-primary"
+          onclick="window.open('https://drive.google.com/file/d/1hIfRm1XpHJwQxpkLD-loI8gW1GWGe0cS/view?usp=drivesdk', '_blank')"
+          title="Open resume"
+        >
+          Download Resume
+        </button>
+
+        <!-- LinkedIn button -->
+        <a
+          class="btn btn-ghost"
+          href="https://www.linkedin.com/in/akash-kumar-090928273/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+
+        <!-- GitHub button -->
+        <a
+          class="btn btn-ghost"
+          href="https://github.com/Akash854108"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" title="Toggle light/dark">
+          ☾
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="about" class="grid">
+      <!-- LEFT: ABOUT / INTRO -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Clone synced with real Akash · <span id="localTimeSmall"></span>
+          </div>
+
+          <h1>
+            Hi, I’m <span class="highlight">Akash’s Digital Clone</span> 👋
+          </h1>
+
+          <!-- About / intro -->
+          <p class="subtitle">
+            I’m the digital version of Akash – an interactive clone that represents
+            his skills, projects, and personality on the web. Scroll to explore
+            more, or start a quick chat with me on the right. 😄
+          </p>
+
+          <div class="meta-row">
+            <div class="meta-pill">
+              <span>📍</span> Katihar, Bihar · Open to Remote
+            </div>
+            <div class="meta-pill">
+              <span>💼</span> Aspiring Web Developer · Customer Support Enthusiast
+            </div>
+            <div class="meta-badge">
+              <span>OPEN TO OPPORTUNITIES</span>
+            </div>
+          </div>
+
+          <div class="primary-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('clone-brain')">
+              Explore Clone Brain
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToSection('skills')">
+              View Skills & Stack
+            </button>
+          </div>
+
+          <div class="section-label">Core Skills</div>
+          <div id="skills" class="chips">
+            <!-- Add/remove skills here -->
+            <span class="chip">HTML · CSS · JavaScript</span>
+            <span class="chip">Responsive Web Design</span>
+            <span class="chip">Basic React (Learning)</span>
+            <span class="chip">Customer Support · Communication</span>
+            <span class="chip">Problem Solving</span>
+          </div>
+
+          <div class="section-label">Clone Stats</div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <strong>Focus</strong>
+              <div class="mini-card-number" id="focusStatus">Learning Frontend</div>
+              <div>Improving coding and career preparation every day.</div>
+            </div>
+            <div class="mini-card">
+              <strong>Online Window</strong>
+              <div class="mini-card-number">10 AM – 11 PM</div>
+              <div>Flexible for calls, discussions & interviews.</div>
+            </div>
+            <div class="mini-card">
+              <strong>Mood</strong>
+              <div class="mini-card-number" id="moodLabel">⚡ Energized</div>
+              <div>Always ready for new opportunities.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: AVATAR + LIVE DATA -->
+      <aside class="avatar-card">
+        <div class="avatar-top">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Live clone status · <span id="liveStatusLabel">Available</span>
+          </div>
+          <span class="section-subtitle">Last synced: <span id="lastSynced"></span></span>
+        </div>
+
+        <div class="avatar-wrapper">
+          <div class="glow-orbit"></div>
+          <span class="glow-pill">VIRTUAL REPRESENTATION</span>
+          <div class="avatar-figure">
+            <div class="avatar-blob">
+              <div class="avatar-face">
+                <!-- Initials -->
+                AK
+              </div>
+              <div class="avatar-body">
+                <span>WEB · SUPPORT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-row">
+          <div class="live-card">
+            <div class="live-label">Local Time (IST)</div>
+            <div class="live-value" id="localTime">--:-- --</div>
+            <div class="separated">
+              <span>Next focus block</span>
+              <span id="nextFocus">7:00 PM · Study</span>
+            </div>
+          </div>
+          <div class="live-card">
+            <div class="live-label">Currently Thinking About</div>
+            <div class="live-value" id="thinkingLabel">
+              Portfolio improvements
+            </div>
+            <div class="separated">
+              <span>Clone v1</span>
+              <span>100% Frontend</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LOWER: CLONE BRAIN + CHAT -->
+    <section id="clone-brain" class="lower-grid">
+      <!-- LEFT: CLONE BRAIN -->
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Clone Brain: What I Can Tell You 🧠</div>
+            <div class="section-subtitle">
+              Click a question to quickly learn more about Akash.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>What is Akash currently focused on?</span>
+              <span class="icon">▶</span>
+            </div>
+            <div class="faq-a">
+              Akash is focused on web development (especially frontend) and
+              building a strong career in tech and customer support. He wants to
+              create clean, responsive websites, improve communication skills, and
+              work on real-world projects.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>What technical skills does Akash have?</span>
+              <span class="icon">▶</span>
+            </div>
+            <div class="faq-a">
+              Akash works with HTML, CSS, JavaScript, and basic responsive design.
+              He also has experience with Git/GitHub, simple ERP/portfolio-type
+              frontends, and is interested in tools related to customer support
+              and documentation.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>Why is he interested in customer support roles?</span>
+              <span class="icon">▶</span>
+            </div>
+            <div class="faq-a">
+              Because he enjoys talking to people, understanding their problems,
+              and explaining solutions in simple language. Patience, clear
+              communication, and active listening are some of his strengths.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">
+              <span>What kind of opportunities is Akash looking for?</span>
+              <span class="icon">▶</span>
+            </div>
+            <div class="faq-a">
+              Akash is open to web development internships, fresher roles,
+              customer/chat/email support positions, and any role where there is
+              good scope for learning and growth (remote or on-site).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MINI CHAT WITH CLONE -->
+      <div class="section-card" id="contact">
+        <div class="chat-window">
+          <div class="chat-header">
+            <div>
+              <div class="section-title">Talk to the Clone 💬</div>
+              <div class="section-subtitle">
+                Quick auto-replies, not full AI – but still fun!
+              </div>
+            </div>
+            <div class="chat-dots">
+              <div class="dot"></div>
+              <div class="dot primary"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="chat-body" id="chatBody">
+            <div class="msg bot">
+              Hi! I’m Akash’s digital clone. <br />
+              You can type things like: <br />
+              <b>“skills”, “projects”, “contact”, “resume”</b> etc. 😄
+            </div>
+          </div>
+
+          <div class="chat-input">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Ask something about Akash..."
+            />
+            <button id="chatSend">Send</button>
+          </div>
+        </div>
+
+        <div class="footer">
+          <span>
+            Made with ❤️ by Akash’s digital clone. Frontend only – no backend.
+          </span>
+          <span>
+            Email:
+            <a href="mailto:iakashkrs@gmail.com">iakashkrs@gmail.com</a>
+            &nbsp;|&nbsp;
+            <a
+              href="https://www.linkedin.com/in/akash-kumar-090928273/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            ·
+            <a
+              href="https://github.com/Akash854108"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==== THEME TOGGLE ====
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+
+    function setTheme(theme) {
+      body.setAttribute("data-theme", theme);
+      localStorage.setItem("clone-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☾" : "☀";
+    }
+
+    const savedTheme = localStorage.getItem("clone-theme") || "dark";
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+
+    // ==== SMOOTH SCROLL TO SECTION ====
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.scrollToSection = scrollToSection;
+
+    // ==== LIVE TIME & STATUS ====
+    const localTimeEl = document.getElementById("localTime");
+    const localTimeSmall = document.getElementById("localTimeSmall");
+    const lastSyncedEl = document.getElementById("lastSynced");
+    const moodLabelEl = document.getElementById("moodLabel");
+    const thinkingLabelEl = document.getElementById("thinkingLabel");
+    const liveStatusLabel = document.getElementById("liveStatusLabel");
+
+    const moods = [
+      "⚡ Energized",
+      "🧠 Deep Focus",
+      "🔥 Highly Motivated",
+      "🌱 Learning Mode",
+      "🚀 Interview Ready",
+    ];
+    const thinkings = [
+      "Next project idea",
+      "Improving portfolio",
+      "Optimizing resume & cover letters",
+      "DSA & problem solving practice",
+      "Exploring new tech to learn",
+    ];
+    const statuses = ["Available", "Learning", "Building", "Exploring"];
+
+    function formatTime(date) {
+      let hours = date.getHours();
+      const minutes = date.getMinutes().toString().padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12;
+      return `${hours}:${minutes} ${ampm}`;
+    }
+
+    function updateTime() {
+      const now = new Date();
+      const timeStr = formatTime(now);
+      if (localTimeEl) localTimeEl.textContent = timeStr;
+      if (localTimeSmall) localTimeSmall.textContent = timeStr;
+    }
+
+    function updateMetaRandom() {
+      const now = new Date();
+      if (lastSyncedEl) {
+        lastSyncedEl.textContent = now.toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+      if (moodLabelEl) {
+        moodLabelEl.textContent = moods[Math.floor(Math.random() * moods.length)];
+      }
+      if (thinkingLabelEl) {
+        thinkingLabelEl.textContent =
+          thinkings[Math.floor(Math.random() * thinkings.length)];
+      }
+      if (liveStatusLabel) {
+        liveStatusLabel.textContent =
+          statuses[Math.floor(Math.random() * statuses.length)];
+      }
+    }
+
+    updateTime();
+    updateMetaRandom();
+    setInterval(updateTime, 1000 * 30);
+    setInterval(updateMetaRandom, 1000 * 60 * 3);
+
+    // ==== FAQ TOGGLE ====
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        item.classList.toggle("active");
+      });
+    });
+
+    // ==== MINI CHAT BOT (SIMPLE KEYWORD BASED) ====
+    const chatBody = document.getElementById("chatBody");
+    const chatInput = document.getElementById("chatInput");
+    const chatSend = document.getElementById("chatSend");
+
+    const replies = [
+      {
+        keywords: ["hello", "hi", "hey"],
+        reply:
+          "Hi! 👋 I’m Akash’s digital clone. You can ask about his skills, projects, or how to contact him.",
+      },
+      {
+        keywords: ["skill", "skills"],
+        reply:
+          "Akash’s main skills: HTML, CSS, JavaScript, responsive web design, basic React (learning), strong communication and customer support mindset.",
+      },
+      {
+        keywords: ["project", "projects"],
+        reply:
+          "Akash has worked on things like a personal portfolio website, simple ERP-style frontends, and practice landing pages. You can customize this reply in the code with more project details.",
+      },
+      {
+        keywords: ["contact", "email"],
+        reply:
+          "You can contact Akash via email: <b>iakashkrs@gmail.com</b> or connect on LinkedIn: <b><a href='https://www.linkedin.com/in/akash-kumar-090928273/' target='_blank'>View Profile</a></b>.",
+      },
+      {
+        keywords: ["resume", "cv"],
+        reply:
+          "To view the resume, click the “Download Resume” button at the top. The Google Drive link is already connected. 😊",
+      },
+      {
+        keywords: ["location", "city"],
+        reply:
+          "Akash is currently based in Katihar, Bihar, and is open to remote or relocation opportunities.",
+      },
+      {
+        keywords: ["job", "opportunity"],
+        reply:
+          "Akash is open to web development and customer support roles, especially where there is room to learn, grow, and contribute.",
+      },
+    ];
+
+    function addMessage(text, type = "bot") {
+      const msg = document.createElement("div");
+      msg.className = "msg " + type;
+      msg.innerHTML = text;
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getReply(input) {
+      const text = input.toLowerCase();
+      for (const r of replies) {
+        if (r.keywords.some((k) => text.includes(k))) {
+          return r.reply;
+        }
+      }
+      return "Nice question! Right now I’m a simple keyword-based clone, but you can edit the code to make me smarter. 😄";
+    }
+
+    function handleSend() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      const reply = getReply(text);
+      setTimeout(() => addMessage(reply, "bot"), 400);
+      chatInput.value = "";
+      chatInput.focus();
+    }
+
+    chatSend.addEventListener("click", handleSend);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+  </script>
+</body>
+</html>
